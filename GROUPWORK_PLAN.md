@@ -13,7 +13,7 @@ CS cost and MLFQ quanta while it runs.
 | Module | Algorithms | Owner (fill in) |
 |--------|------------|-----------------|
 | Module 1 | FCFS, SJF, SRTF | Ako-Nnubeng Frederick (@I-fredericks) — initial implementation |
-| Module 2 | Round Robin, Priority + aging | TODO: member 2 |
+| Module 2 | Round Robin, Priority + aging | Ako-Nnubeng Frederick (@I-fredericks) — initial implementation |
 | Module 3 | MLFQ, context-switch cost | TODO: member 3 |
 | Shared | loader, compare table, charts, CLI, README, report | split — record in commits |
 

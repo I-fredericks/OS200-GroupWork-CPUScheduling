@@ -76,3 +76,57 @@ def test_round_robin_rejects_bad_quantum():
     procs = load_processes(TEST1)
     with pytest.raises(ValueError):
         round_robin(procs, quantum=0)
+
+
+def test_round_robin_all_simultaneous_arrivals():
+    # All arrive at t=0: RR behaves like FCFS within each quantum slice
+    procs = [
+        Process("P1", 0, 3, 5),
+        Process("P2", 0, 2, 3),
+        Process("P3", 0, 1, 1),
+    ]
+    segments, per = round_robin(procs, quantum=2)
+    assert segments == [
+        ("P1", 0, 2), ("P2", 2, 4), ("P3", 4, 5), ("P1", 5, 6),
+    ]
+    assert per["P1"]["completion"] == 6
+    assert per["P2"]["completion"] == 4
+    assert per["P3"]["completion"] == 5
+
+
+def test_round_robin_quantum_larger_than_all_bursts():
+    # Quantum bigger than every burst: each process runs to completion in one slice
+    procs = [
+        Process("P1", 0, 2, 5),
+        Process("P2", 1, 1, 3),
+    ]
+    segments, per = round_robin(procs, quantum=10)
+    assert segments == [
+        ("P1", 0, 2), ("P2", 2, 3),
+    ]
+
+
+def test_priority_aging_tie_break_by_arrival_order():
+    # Same priority, same arrival: ties broken by original arrival order
+    procs = [
+        Process("P1", 0, 2, 5),
+        Process("P2", 0, 3, 5),
+        Process("P3", 0, 1, 5),
+    ]
+    segments, per = priority_aging(procs, aging_interval=1)
+    assert segments == [("P1", 0, 2), ("P2", 2, 5), ("P3", 5, 6)]
+
+
+def test_priority_aging_completion_and_turnaround():
+    procs = [
+        Process("P1", 0, 3, 5),
+        Process("P2", 0, 4, 1),
+        Process("P3", 4, 3, 2),
+    ]
+    segments, per = priority_aging(procs, aging_interval=1)
+    assert per["P1"]["completion"] == 7
+    assert per["P1"]["turnaround"] == 7
+    assert per["P2"]["completion"] == 4
+    assert per["P2"]["turnaround"] == 4
+    assert per["P3"]["completion"] == 10
+    assert per["P3"]["turnaround"] == 6
