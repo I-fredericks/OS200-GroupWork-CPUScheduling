@@ -13,7 +13,7 @@ table of metrics, and shows results visually with matplotlib.
 | Module | Algorithms | Owner (name + GitHub username) |
 |--------|------------|-------------------------------|
 | Module 1 | FCFS, SJF (non-preemptive), SRTF | TODO: Member 1 |
-| Module 2 | Round Robin (settable quantum), Priority with aging | TODO: Member 2 |
+| Module 2 | Round Robin (settable quantum), Priority with aging | Ako-Nnubeng Frederick (@I-fredericks) |
 | Module 3 | MLFQ, context-switch cost | TODO: Member 3 |
 | Shared | Input loading, comparison table, visual display, README | Split (visible in commit history) |
 
